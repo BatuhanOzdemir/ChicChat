@@ -8,15 +8,21 @@
 #   MAINTENANCE_URL     https://<your-host>/api/maintenance/sessions
 #   MAINTENANCE_SECRET  the same value as the deployment's MAINTENANCE_SECRET
 #
-# Until those exist the job exits successfully without calling anything, so a
-# fresh clone does not produce failing scheduled runs.
+# A run without them fails with "Maintenance is not configured".
+#
+# PAUSED (2026-11-22): the schedule is off while no deployment exists (the old
+# TypeScript project was deleted, so every run failed with a 404 and emailed
+# the owner). Re-enable it by restoring the `schedule:` block once the Python
+# Vercel project is live and MAINTENANCE_URL points at it. It can still be run
+# by hand from the Actions tab (workflow_dispatch).
 name: session maintenance
 
 on:
-  schedule:
-    # Every 5 minutes. GitHub treats scheduled runs as best-effort and may delay
-    # them under load; the job is idempotent, so a late or doubled run is safe.
-    - cron: "*/5 * * * *"
+  # schedule:
+  #   # Every 5 minutes. GitHub treats scheduled runs as best-effort and may
+  #   # delay them under load; the job is idempotent, so a late or doubled run
+  #   # is safe.
+  #   - cron: "*/5 * * * *"
   workflow_dispatch:
 
 # Never run two sweeps at once.
